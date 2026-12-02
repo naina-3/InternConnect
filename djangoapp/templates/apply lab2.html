@@ -1,0 +1,475 @@
+
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternConnect - Internship Application</title>
+
+    <link rel="stylesheet" href="{% static 'style lab2.css' %}">
+
+    <style>
+        :root {
+            --charcoal: #3D3D3D;
+            --dark: #292929;
+            --mustard: #D6B45A;
+            --gold: #B8953F;
+            --soft-gold: #E9D99D;
+            --ivory: #F7F4EA;
+            --white: #FFFFFF;
+        }
+
+        /* Page colours */
+
+        body {
+            background-color: var(--ivory);
+            color: var(--charcoal);
+        }
+
+        header {
+            background-color: var(--charcoal);
+            color: var(--white);
+        }
+
+        header p {
+            color: var(--soft-gold);
+        }
+
+        nav a {
+            background-color: var(--dark);
+            color: var(--white);
+            border: 1px solid var(--gold);
+        }
+
+        nav a:hover {
+            background-color: var(--charcoal);
+            color: var(--mustard);
+            border-color: var(--mustard);
+        }
+
+        /* Application form */
+
+        .form-section {
+            color: var(--charcoal);
+            background-color: var(--white);
+        }
+
+        .form-section h2 {
+            color: var(--charcoal);
+        }
+
+        .form-section > p {
+            color: var(--gold);
+        }
+
+        .form-section label {
+            color: var(--charcoal);
+        }
+
+        input,
+        select,
+        textarea {
+            color: var(--charcoal);
+            background-color: var(--ivory);
+            border-color: var(--gold);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline-color: var(--mustard);
+            border-color: var(--gold);
+        }
+
+        input[type="radio"] {
+            accent-color: var(--gold);
+        }
+
+        /* Required and optional fields */
+
+        .required-star {
+            color: red;
+            font-weight: bold;
+            margin-left: 3px;
+        }
+
+        .optional-label {
+            color: #777;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        /* Messages */
+
+        .form-message {
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background-color: var(--soft-gold);
+            color: var(--charcoal);
+            border: 1px solid var(--gold);
+        }
+
+        /* Resume */
+
+        .resume-info {
+            margin-top: 10px;
+            margin-bottom: 15px;
+            color: var(--charcoal);
+        }
+
+        .resume-info a {
+            color: var(--gold);
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        input[type="file"] {
+            color: var(--charcoal);
+        }
+
+        /* Submit button */
+
+        button[type="submit"] {
+            background-color: var(--mustard);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--gold);
+            color: var(--white);
+        }
+
+        /* Cancel button */
+
+        .cancel-btn {
+            background-color: var(--dark);
+            color: var(--white);
+            border: 1px solid var(--gold);
+        }
+
+        .cancel-btn:hover {
+            background-color: var(--charcoal);
+            color: var(--mustard);
+            border-color: var(--mustard);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>InternConnect</h1>
+        <p>Connecting Students with Opportunities</p>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'internships' %}">Internships</a>
+            <a href="{% url 'apply' %}">Apply</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="form-section">
+
+            <h2>
+                {% if application %}
+                    Edit Internship Application
+                {% else %}
+                    Internship Application
+                {% endif %}
+            </h2>
+
+            <p>Apply for your preferred internship</p>
+
+            <!-- DISPLAY MESSAGES -->
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="form-message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <!-- APPLICATION FORM -->
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+                action="{% if application %}{% url 'edit_application' application.id %}{% else %}{% url 'apply' %}{% endif %}"
+            >
+
+                {% csrf_token %}
+
+                <!-- FULL NAME -->
+
+                <label for="name">
+                    Full Name:<span class="required-star">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ application.name|default:'' }}"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <!-- EMAIL -->
+
+                <label for="email">
+                    Email:<span class="required-star">*</span>
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ application.email|default:'' }}"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <!-- PHONE -->
+
+                <label for="phone">
+                    Phone Number:
+                    <span class="optional-label">(Optional)</span>
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value="{{ application.phone|default:'' }}"
+                    placeholder="Enter your phone number"
+                >
+
+                <!-- COLLEGE -->
+
+                <label for="college">
+                    College:
+                    <span class="optional-label">(Optional)</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="college"
+                    name="college"
+                    value="{{ application.college|default:'' }}"
+                    placeholder="Enter your college name"
+                >
+
+                <!-- COURSE -->
+
+                <label for="course">
+                    Course:<span class="required-star">*</span>
+                </label>
+
+                <select id="course" name="course" required>
+
+                    <option value="">Select Course</option>
+
+                    <option value="BCA"
+                        {% if application.course == "BCA" %}selected{% endif %}>
+                        BCA
+                    </option>
+
+                    <option value="MCA"
+                        {% if application.course == "MCA" %}selected{% endif %}>
+                        MCA
+                    </option>
+
+                    <option value="BSc"
+                        {% if application.course == "BSc" %}selected{% endif %}>
+                        BSc
+                    </option>
+
+                    <option value="MSc"
+                        {% if application.course == "MSc" %}selected{% endif %}>
+                        MSc
+                    </option>
+
+                    <option value="BTech"
+                        {% if application.course == "BTech" %}selected{% endif %}>
+                        BTech
+                    </option>
+
+                    <option value="MTech"
+                        {% if application.course == "MTech" %}selected{% endif %}>
+                        MTech
+                    </option>
+
+                    <option value="Other"
+                        {% if application.course == "Other" %}selected{% endif %}>
+                        Other
+                    </option>
+
+                </select>
+
+                <!-- INTERNSHIP -->
+
+                <label for="internship">
+                    Preferred Internship:<span class="required-star">*</span>
+                </label>
+
+                <select id="internship" name="internship" required>
+
+                    <option value="">Select Internship</option>
+
+                    <option value="Web Development"
+                        {% if application.internship == "Web Development" %}selected{% endif %}>
+                        Web Development
+                    </option>
+
+                    <option value="Python Development"
+                        {% if application.internship == "Python Development" %}selected{% endif %}>
+                        Python Development
+                    </option>
+
+                    <option value="Data Science"
+                        {% if application.internship == "Data Science" %}selected{% endif %}>
+                        Data Science
+                    </option>
+
+                    <option value="Cyber Security"
+                        {% if application.internship == "Cyber Security" %}selected{% endif %}>
+                        Cyber Security
+                    </option>
+
+                    <option value="Cloud Computing"
+                        {% if application.internship == "Cloud Computing" %}selected{% endif %}>
+                        Cloud Computing
+                    </option>
+
+                    <option value="Java Development"
+                        {% if application.internship == "Java Development" %}selected{% endif %}>
+                        Java Development
+                    </option>
+
+                </select>
+
+                <!-- PREFERRED MODE -->
+
+                <label>
+                    Preferred Mode:
+                    <span class="optional-label">(Optional)</span>
+                </label>
+
+                <div class="radio-group">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="mode"
+                            value="Online"
+                            {% if application.mode == "Online" %}checked{% endif %}
+                        >
+                        Online
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="mode"
+                            value="Offline"
+                            {% if application.mode == "Offline" %}checked{% endif %}
+                        >
+                        Offline
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="mode"
+                            value="Hybrid"
+                            {% if application.mode == "Hybrid" %}checked{% endif %}
+                        >
+                        Hybrid
+                    </label>
+
+                </div>
+
+                <!-- TECHNICAL SKILLS -->
+
+                <label for="skills">
+                    Technical Skills:
+                    <span class="optional-label">(Optional)</span>
+                </label>
+
+                <textarea
+                    id="skills"
+                    name="skills"
+                    placeholder="Enter your technical skills"
+                    rows="4"
+                >{{ application.skills|default:'' }}</textarea>
+
+                <!-- RESUME UPLOAD -->
+
+                <label for="resume">
+                    Upload Resume / Document:
+                    <span class="required-star">*</span>
+                </label>
+
+                {% if application and application.resume %}
+
+                    <div class="resume-info">
+
+                        <strong>Current Resume:</strong>
+
+                        <a
+                            href="{{ application.resume.url }}"
+                            target="_blank"
+                        >
+                            View / Download
+                        </a>
+
+                        <p class="optional-label">
+                            You can keep your current resume or upload a new one.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf,.doc,.docx"
+                    {% if not application or not application.resume %}required{% endif %}
+                >
+
+                <p class="optional-label">
+                    Accepted formats: PDF, DOC, DOCX
+                </p>
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit">
+                    {% if application %}
+                        Update Application
+                    {% else %}
+                        Submit Application
+                    {% endif %}
+                </button>
+
+                <a href="{% url 'internships' %}" class="cancel-btn">
+                    Cancel
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,953 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternConnect - Internship Management System</title>
+
+    <link rel="stylesheet" href="{% static 'style lab2.css' %}">
+
+    <style>
+        :root {
+            --charcoal: #3D3D3D;
+            --dark: #292929;
+            --mustard: #D6B45A;
+            --gold: #B8953F;
+            --soft-gold: #E9D99D;
+            --ivory: #F7F4EA;
+            --white: #FFFFFF;
+            --border: #D6C79F;
+            --text: #302E29;
+            --red: #A64F43;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--ivory);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(120deg, var(--dark), var(--charcoal));
+            color: var(--white);
+            text-align: center;
+            padding: 28px 15px;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        header h1 {
+            color: var(--mustard);
+            margin: 0 0 8px;
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0;
+            color: var(--white);
+            font-size: 15px;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background-color: var(--dark);
+            padding: 12px 20px;
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        nav a,
+        nav > button {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            height: 40px !important;
+            min-height: 40px !important;
+            width: auto !important;
+            margin: 0 !important;
+            padding: 0 17px !important;
+            color: var(--white);
+            background-color: var(--charcoal);
+            text-decoration: none;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 1 !important;
+            cursor: pointer;
+            position: static !important;
+            transform: none !important;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav > button:hover {
+            background-color: var(--mustard);
+            color: var(--dark);
+        }
+
+        nav form {
+            display: contents !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: auto !important;
+            height: auto !important;
+            float: none !important;
+        }
+
+        nav form button {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            height: 40px !important;
+            min-height: 40px !important;
+            width: auto !important;
+            margin: 0 !important;
+            padding: 0 17px !important;
+            background-color: var(--charcoal) !important;
+            color: var(--white) !important;
+            border: 1px solid var(--gold) !important;
+            border-radius: 6px !important;
+            font-family: Arial, sans-serif !important;
+            font-size: 14px !important;
+            font-weight: bold !important;
+            line-height: 1 !important;
+            cursor: pointer;
+            position: static !important;
+            transform: none !important;
+            transition: 0.3s;
+        }
+
+        nav form button:hover {
+            background-color: var(--mustard) !important;
+            color: var(--dark) !important;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 1500px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            margin-top: 38px;
+            margin-bottom: 18px;
+            padding: 13px 16px;
+            background-color: var(--charcoal);
+            color: var(--white);
+            border-left: 6px solid var(--mustard);
+            border-radius: 7px;
+            font-size: 22px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        /* TABLE CONTAINERS */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 18px 0 32px;
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(50, 45, 30, 0.12);
+        }
+
+        /* TABLES */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+            background-color: var(--white);
+        }
+
+        th,
+        td {
+            border: 1px solid var(--border);
+            padding: 13px 12px;
+            text-align: left;
+            vertical-align: middle;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        table th {
+            background-color: var(--dark) !important;
+            color: var(--mustard) !important;
+            font-weight: bold;
+            white-space: nowrap;
+            border-color: #62583E;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #F0EBDD;
+        }
+
+        table tbody tr:nth-child(odd) {
+            background-color: var(--white);
+        }
+
+        table tbody tr:hover {
+            background-color: var(--soft-gold);
+            transition: background-color 0.2s;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 22px;
+            color: var(--charcoal);
+            font-weight: bold;
+        }
+
+        /* TABLE ACTION BUTTONS */
+
+        .table-action {
+            display: inline-block;
+            padding: 8px 13px;
+            margin: 3px;
+            border-radius: 5px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .edit-button {
+            background-color: var(--charcoal);
+            color: var(--white);
+        }
+
+        .edit-button:hover {
+            background-color: var(--dark);
+            color: var(--mustard);
+        }
+
+        .delete-button {
+            background-color: var(--red);
+            color: var(--white);
+        }
+
+        .delete-button:hover {
+            background-color: #823A32;
+        }
+
+        .apply-button {
+            background-color: var(--mustard);
+            color: var(--dark);
+            border: 1px solid var(--gold);
+        }
+
+        .apply-button:hover {
+            background-color: var(--dark);
+            color: var(--mustard);
+        }
+
+        /* ADD BUTTONS */
+
+        .add-button {
+            display: inline-block;
+            background-color: var(--charcoal);
+            color: var(--white);
+            text-decoration: none;
+            padding: 11px 18px;
+            margin: 5px 7px 12px 0;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-button:hover {
+            background-color: var(--mustard);
+            color: var(--dark);
+        }
+
+        /* LINKS INSIDE TABLES */
+
+        .table-container a:not(.table-action) {
+            color: #806321;
+            font-weight: bold;
+        }
+
+        .table-container a:not(.table-action):hover {
+            color: var(--dark);
+        }
+
+        /* SEARCH */
+
+        .search-section {
+            background-color: #EAE4D4;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--gold);
+            border-radius: 9px;
+            padding: 18px;
+            margin: 20px 0;
+        }
+
+        #internship-search {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 14px;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            background-color: var(--white);
+            color: var(--dark);
+            font-size: 14px;
+            outline: none;
+        }
+
+        #internship-search:focus {
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 6px rgba(184, 149, 63, 0.3);
+        }
+
+        #search-message {
+            color: var(--charcoal);
+            font-weight: bold;
+            margin-bottom: 0;
+        }
+
+        /* UPDATE APPLICATION FORM */
+
+        .update-form {
+            background-color: var(--white);
+            padding: 25px;
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(50, 45, 30, 0.12);
+            margin: 20px 0 30px;
+        }
+
+        .update-form label {
+            display: block;
+            color: var(--charcoal);
+            font-weight: bold;
+            margin: 12px 0 5px;
+        }
+
+        .update-form input,
+        .update-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: #FFFEFA;
+            color: var(--dark);
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .update-form input:focus,
+        .update-form textarea:focus {
+            outline: none;
+            border: 2px solid var(--gold);
+        }
+
+        .update-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .update-form button {
+            background-color: var(--mustard);
+            color: var(--dark);
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            padding: 11px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .update-form button:hover {
+            background-color: var(--dark);
+            color: var(--mustard);
+        }
+
+        .update-form > a {
+            display: inline-block;
+            margin-left: 12px;
+            color: #806321;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .update-form > a:hover {
+            color: var(--dark);
+            text-decoration: underline;
+        }
+
+        /* MESSAGE NOTIFICATIONS */
+
+        .message-box {
+            padding: 13px 16px;
+            margin: 12px 0;
+            background-color: var(--soft-gold);
+            color: var(--dark);
+            border-left: 5px solid var(--gold);
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 4px solid var(--gold);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+            main {
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 27px;
+            }
+
+            .section-heading {
+                font-size: 19px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 10px;
+            }
+
+            nav {
+                gap: 8px;
+                padding: 10px;
+            }
+
+            nav a,
+            nav form button {
+                padding: 0 12px !important;
+                font-size: 13px;
+            }
+
+            .section-heading {
+                font-size: 18px;
+            }
+
+            .update-form {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>InternConnect</h1>
+    <p>Connecting Students with Opportunities</p>
+</header>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'internships' %}">Internships</a>
+    <a href="{% url 'apply' %}">Apply Now</a>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<main>
+<section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message-box">
+                {{ message }}
+            </p>
+        {% endfor %}
+    {% endif %}
+
+    {% if is_admin %}
+
+    <!-- USERS -->
+    <h2 class="section-heading">Users</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>College</th>
+                    <th>Course</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in student_list %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.user.username }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.phone }}</td>
+                    <td>{{ student.college }}</td>
+                    <td>{{ student.course }}</td>
+                    <td>
+                        <a class="table-action edit-button" href="{% url 'edit_student' student.id %}">Edit</a>
+
+                        <form method="POST" action="{% url 'delete_student' student.id %}" style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to delete this user profile?');">
+                            {% csrf_token %}
+                            <button class="table-action delete-button" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="empty-message">No user records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- COMPANIES -->
+    <h2 class="section-heading">Companies</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Company Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Location</th>
+                    <th>Website</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for company in company_list %}
+                <tr>
+                    <td>{{ company.id }}</td>
+                    <td>{{ company.name }}</td>
+                    <td>{{ company.email }}</td>
+                    <td>{{ company.phone }}</td>
+                    <td>{{ company.location }}</td>
+                    <td>
+                        {% if company.website %}
+                            <a href="{{ company.website }}" target="_blank">Visit Website</a>
+                        {% else %}
+                            Not available
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a class="table-action edit-button" href="{% url 'edit_company' company.id %}">Edit</a>
+
+                        <form method="POST" action="{% url 'delete_company' company.id %}" style="display:inline;"
+                              onsubmit="return confirm('Deleting this company will also delete its internships. Are you sure?');">
+                            {% csrf_token %}
+                            <button class="table-action delete-button" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty-message">No company records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% endif %}
+
+    <!-- AVAILABLE INTERNSHIPS -->
+    <h2 class="section-heading">Available Internships</h2>
+
+    {% if is_admin %}
+        <a class="add-button" href="{% url 'add_company' %}">Add Company</a>
+        <a class="add-button" href="{% url 'add_internship' %}">Add Internship</a>
+    {% endif %}
+
+    <div class="search-section">
+        <label for="internship-search">
+            <strong>Search Internships:</strong>
+        </label>
+
+        <br><br>
+
+        <input type="text" id="internship-search"
+               placeholder="Search by title, company, location or mode...">
+
+        <p id="search-message" aria-live="polite"></p>
+    </div>
+
+    <div class="table-container">
+        <table id="internship-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Company</th>
+                    <th>Internship Title</th>
+                    <th>Description</th>
+                    <th>Duration</th>
+                    <th>Stipend</th>
+                    <th>Location</th>
+                    <th>Mode</th>
+                    <th>Action</th>
+                    {% if is_admin %}
+                        <th>Manage</th>
+                    {% endif %}
+                </tr>
+            </thead>
+
+            <tbody id="internship-table-body">
+                {% for internship in internship_list %}
+                <tr data-internship-id="{{ internship.id }}">
+                    <td>{{ internship.id }}</td>
+                    <td>{{ internship.company.name }}</td>
+                    <td>{{ internship.title }}</td>
+                    <td>{{ internship.description }}</td>
+                    <td>{{ internship.duration }}</td>
+                    <td>₹{{ internship.stipend }}</td>
+                    <td>{{ internship.location }}</td>
+                    <td>{{ internship.mode }}</td>
+                    <td>
+                        <a class="table-action apply-button" href="{% url 'apply' %}">Apply Now</a>
+                    </td>
+
+                    {% if is_admin %}
+                    <td>
+                        <a class="table-action edit-button" href="{% url 'edit_internship' internship.id %}">Edit</a>
+
+                        <form method="POST" action="{% url 'delete_internship' internship.id %}" style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to delete this internship?');">
+                            {% csrf_token %}
+                            <button class="table-action delete-button" type="submit">Delete</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="{% if is_admin %}10{% else %}9{% endif %}" class="empty-message">
+                        No internships available currently.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- UPDATE APPLICATION -->
+    {% if application %}
+        <h3 class="section-heading">Update Application</h3>
+
+        <form class="update-form" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label>Name:</label>
+            <input type="text" name="name" value="{{ application.name }}" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ application.email }}" required>
+
+            <label>Phone:</label>
+            <input type="text" name="phone" value="{{ application.phone }}" required>
+
+            <label>College:</label>
+            <input type="text" name="college" value="{{ application.college }}" required>
+
+            <label>Course:</label>
+            <input type="text" name="course" value="{{ application.course }}" required>
+
+            <label>Internship:</label>
+            <input type="text" name="internship" value="{{ application.internship }}" required>
+
+            <label>Mode:</label>
+            <input type="text" name="mode" value="{{ application.mode }}" required>
+
+            <label>Skills:</label>
+            <textarea name="skills" required>{{ application.skills }}</textarea>
+
+            <label>Upload New Resume (optional):</label>
+            <input type="file" name="resume" accept=".pdf,.doc,.docx">
+
+            {% if application.resume %}
+                <p>
+                    Current Resume:
+                    <a href="{{ application.resume.url }}" target="_blank">View / Download</a>
+                </p>
+            {% endif %}
+
+            <button type="submit">Update</button>
+            <a href="{% url 'internships' %}">Cancel</a>
+        </form>
+    {% endif %}
+
+    <!-- APPLICATIONS TABLE -->
+    <h2 class="section-heading">Applications Table</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>College</th>
+                    <th>Course</th>
+                    <th>Internship</th>
+                    <th>Mode</th>
+                    <th>Skills</th>
+                    <th>Resume</th>
+                    {% if is_admin %}
+                        <th>Actions</th>
+                    {% endif %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app.id }}</td>
+                    <td>{{ app.name }}</td>
+                    <td>{{ app.email }}</td>
+                    <td>{{ app.phone }}</td>
+                    <td>{{ app.college }}</td>
+                    <td>{{ app.course }}</td>
+                    <td>{{ app.internship }}</td>
+                    <td>{{ app.mode }}</td>
+                    <td>{{ app.skills }}</td>
+
+                    <td>
+                        {% if app.resume %}
+                            <a href="{{ app.resume.url }}" target="_blank">View Resume</a>
+                            <br>
+                            <a href="{{ app.resume.url }}" download>Download Resume</a>
+                        {% else %}
+                            No resume uploaded
+                        {% endif %}
+                    </td>
+
+                    {% if is_admin %}
+                    <td>
+                        <a class="table-action edit-button" href="{% url 'edit_application' app.id %}">Edit</a>
+
+                        <form method="POST" action="{% url 'delete_application' app.id %}" style="display:inline;"
+                              onsubmit="return confirm('Do you want to delete this application?');">
+                            {% csrf_token %}
+                            <button class="table-action delete-button" type="submit">Delete</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="{% if is_admin %}11{% else %}10{% endif %}" class="empty-message">
+                        No applications submitted yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if is_admin %}
+
+    <!-- SKILLS TABLE -->
+    <h2 class="section-heading">Skills Table</h2>
+
+    <a class="add-button" href="{% url 'add_skill' %}">Add Skill</a>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Skill Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for skill in skill_list %}
+                <tr>
+                    <td>{{ skill.id }}</td>
+                    <td>{{ skill.name }}</td>
+                    <td>
+                        <a class="table-action edit-button" href="{% url 'edit_skill' skill.id %}">Edit</a>
+
+                        <form method="POST" action="{% url 'delete_skill' skill.id %}" style="display:inline;"
+                              onsubmit="return confirm('Deleting this skill will also remove its application-skill links. Continue?');">
+                            {% csrf_token %}
+                            <button class="table-action delete-button" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="empty-message">No skill records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- APPLICATION SKILLS TABLE -->
+    <h2 class="section-heading">Application Skills Table</h2>
+
+    <a class="add-button" href="{% url 'add_application_skill' %}">Add Application Skill</a>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Application ID</th>
+                    <th>User Name</th>
+                    <th>Skill ID</th>
+                    <th>Skill Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in application_skill_list %}
+                <tr>
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.application.id }}</td>
+                    <td>{{ item.application.name }}</td>
+                    <td>{{ item.skill.id }}</td>
+                    <td>{{ item.skill.name }}</td>
+                    <td>
+                        <a class="table-action edit-button" href="{% url 'edit_application_skill' item.id %}">Edit</a>
+
+                        <form method="POST" action="{% url 'delete_application_skill' item.id %}" style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to remove this application-skill link?');">
+                            {% csrf_token %}
+                            <button class="table-action delete-button" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-message">No application skill records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% endif %}
+
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 InternConnect - Internship Management System</p>
+</footer>
+
+<script>
+    const searchInput = document.getElementById("internship-search");
+    const searchMessage = document.getElementById("search-message");
+
+    searchInput.addEventListener("input", function () {
+        const searchText = searchInput.value.trim();
+
+        fetch("{% url 'internship_search' %}?q=" + encodeURIComponent(searchText))
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Search request failed");
+                }
+
+                return response.json();
+            })
+            .then(data => {
+                const rows = document.querySelectorAll(
+                    "#internship-table-body tr[data-internship-id]"
+                );
+
+                let visibleCount = 0;
+
+                rows.forEach(row => {
+                    const internshipId = Number(row.dataset.internshipId);
+
+                    if (data.ids.includes(internshipId)) {
+                        row.style.display = "";
+                        visibleCount++;
+                    } else {
+                        row.style.display = "none";
+                    }
+                });
+
+                if (visibleCount === 0) {
+                    searchMessage.textContent = "No matching internships found.";
+                } else {
+                    searchMessage.textContent =
+                        visibleCount + " internship(s) found.";
+                }
+            })
+            .catch(error => {
+                searchMessage.textContent =
+                    "Unable to search internships. Please try again.";
+
+                console.error(error);
+            });
+    });
+</script>
+
+</body>
+</html>

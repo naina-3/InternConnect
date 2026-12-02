@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Application Skill - InternConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F7F4EA;
+            margin: 0;
+            padding: 30px;
+            color: #3D3D3D;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 70px auto;
+            padding: 30px;
+            background: #FFFFFF;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #292929;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #3D3D3D;
+        }
+
+        .required-star {
+            color: red;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #B8953F;
+            border-radius: 5px;
+            background: #F7F4EA;
+            color: #3D3D3D;
+        }
+
+        select:focus {
+            outline: 2px solid #D6B45A;
+            border-color: #B8953F;
+        }
+
+        button, a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #292929;
+            color: white;
+            border: 1px solid #B8953F;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover, a:hover {
+            background: #3D3D3D;
+            color: #D6B45A;
+            border-color: #D6B45A;
+        }
+
+        .message {
+            color: #3D3D3D;
+            background: #E9D99D;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Link Skill to Application</h2>
+
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>
+            Select Application <span class="required-star">*</span>
+        </label>
+
+        <select name="application" required>
+            <option value="">-- Select Application --</option>
+
+            {% for application in applications %}
+                <option value="{{ application.id }}">
+                    {{ application.name }} - {{ application.internship }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>
+            Select Skill <span class="required-star">*</span>
+        </label>
+
+        <select name="skill" required>
+            <option value="">-- Select Skill --</option>
+
+            {% for skill in skills %}
+                <option value="{{ skill.id }}">
+                    {{ skill.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Save Relationship</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'internships' %}">Back to Internships</a>
+
+</div>
+
+</body>
+</html>

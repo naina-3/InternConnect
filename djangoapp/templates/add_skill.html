@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Skill - InternConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F7F4EA;
+            margin: 0;
+            padding: 30px;
+            color: #3D3D3D;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 70px auto;
+            padding: 30px;
+            background: #FFFFFF;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #3D3D3D;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin: 15px 5% 8px;
+            font-weight: bold;
+            color: #3D3D3D;
+        }
+
+        .required-star {
+            color: red;
+            font-weight: bold;
+            margin-left: 4px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #B8953F;
+            border-radius: 5px;
+            background: #F7F4EA;
+            color: #3D3D3D;
+        }
+
+        input:focus {
+            outline: 2px solid #D6B45A;
+            border-color: #B8953F;
+        }
+
+        button, a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #292929;
+            color: #FFFFFF;
+            border: 1px solid #B8953F;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, a:hover {
+            background: #3D3D3D;
+            color: #D6B45A;
+            border-color: #D6B45A;
+        }
+
+        .message {
+            color: #3D3D3D;
+            background: #E9D99D;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add New Skill</h2>
+
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="name">
+            Skill Name <span class="required-star">*</span>
+        </label>
+
+        <input type="text"
+               id="name"
+               name="name"
+               placeholder="Enter Skill Name"
+               required>
+
+        <br>
+
+        <button type="submit">Save Skill</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'internships' %}">Back to Internships</a>
+
+</div>
+
+</body>
+</html>

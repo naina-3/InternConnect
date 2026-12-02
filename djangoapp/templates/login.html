@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternConnect - User Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #3D3D3D;
+            --dark: #292929;
+            --mustard: #D6B45A;
+            --gold: #B8953F;
+            --soft-gold: #E9D99D;
+            --ivory: #F7F4EA;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #292929, #484848);
+            min-height: 100vh;
+            margin: 0;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--charcoal);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 38px 35px;
+            background: var(--ivory);
+            border-radius: 14px;
+            border-top: 7px solid var(--mustard);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .brand {
+            color: var(--charcoal);
+            font-size: 29px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 0 0 6px;
+        }
+
+        .brand span {
+            color: var(--gold);
+        }
+
+        .tagline {
+            color: #77736A;
+            font-size: 13px;
+            margin: 0 0 27px;
+        }
+
+        h2 {
+            background: var(--charcoal);
+            color: var(--mustard);
+            padding: 16px;
+            border-radius: 7px;
+            margin: 0 0 25px;
+            font-size: 21px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D6CEBA;
+            border-radius: 6px;
+            background: var(--white);
+            font-size: 14px;
+            color: var(--charcoal);
+            transition: 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 0 3px rgba(214, 180, 90, 0.13);
+        }
+
+        input::placeholder {
+            color: #99948A;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: var(--mustard);
+            color: var(--dark);
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            background: var(--gold);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .message {
+            background: #F3EBD7;
+            color: var(--charcoal);
+            padding: 12px;
+            border-left: 4px solid var(--gold);
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .register {
+            margin-top: 25px;
+            font-size: 14px;
+            color: var(--charcoal);
+        }
+
+        a {
+            color: #80601E;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--dark);
+            text-decoration: underline;
+        }
+
+        .footer-text {
+            color: #8B8578;
+            font-size: 11px;
+            margin-top: 27px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 28px 22px;
+            }
+
+            .brand {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 class="brand">Intern<span>Connect</span></h1>
+
+        <p class="tagline">Connecting Students with Opportunities</p>
+
+        <h2>User Login</h2>
+
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="username"
+                   placeholder="Enter Username" required>
+
+            <input type="password" name="password"
+                   placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="register">
+            Don't have an account?
+            <a href="{% url 'signup' %}">Create Account</a>
+        </p>
+
+        <p class="footer-text">
+            &copy; 2026 InternConnect - Internship Management System
+        </p>
+
+    </div>
+
+</body>
+</html>

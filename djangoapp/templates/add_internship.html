@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Internship - InternConnect</title>
+
+    <link rel="stylesheet" href="{% static 'style lab2.css' %}">
+
+    <style>
+        :root {
+            --charcoal: #3D3D3D;
+            --dark: #292929;
+            --mustard: #D6B45A;
+            --gold: #B8953F;
+            --soft-gold: #E9D99D;
+            --ivory: #F7F4EA;
+            --white: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--ivory);
+            color: var(--charcoal);
+        }
+
+        header {
+            background-color: var(--charcoal);
+            color: var(--white);
+        }
+
+        header p {
+            color: var(--soft-gold);
+        }
+
+        nav {
+            background-color: var(--dark);
+        }
+
+        nav a {
+            background-color: var(--dark);
+            color: var(--white);
+            border: 1px solid var(--gold);
+        }
+
+        nav a:hover {
+            background-color: var(--charcoal);
+            color: var(--mustard);
+            border-color: var(--mustard);
+        }
+
+        main {
+            color: var(--charcoal);
+        }
+
+        section {
+            background-color: var(--white);
+            color: var(--charcoal);
+        }
+
+        h2 {
+            color: var(--charcoal);
+        }
+
+        label {
+            color: var(--charcoal);
+        }
+
+        input, select, textarea {
+            background-color: var(--ivory);
+            color: var(--charcoal);
+            border: 1px solid var(--gold);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid var(--mustard);
+            border-color: var(--gold);
+        }
+
+        button {
+            background-color: var(--mustard);
+            color: var(--dark);
+            border: 1px solid var(--gold);
+        }
+
+        button:hover {
+            background-color: var(--gold);
+            color: var(--white);
+        }
+
+        form a {
+            background-color: var(--dark);
+            color: var(--white);
+            border: 1px solid var(--gold);
+            text-decoration: none;
+        }
+
+        form a:hover {
+            background-color: var(--charcoal);
+            color: var(--mustard);
+            border-color: var(--mustard);
+        }
+
+        footer {
+            background-color: var(--charcoal);
+            color: var(--white);
+        }
+
+        .required-star {
+            color: red;
+            font-weight: bold;
+            margin-left: 4px;
+        }
+
+        .optional-label {
+            color: #777;
+            font-size: 13px;
+            margin-left: 5px;
+        }
+
+        .field-error {
+            color: red;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .form-field {
+            margin-bottom: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Add Internship</h1>
+    <p>Publish a new internship opportunity</p>
+</header>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'internships' %}">Internships</a>
+</nav>
+
+<main>
+    <section>
+        <h2>Internship Details</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+
+                        {% if field.field.required %}
+                            <span class="required-star">*</span>
+                        {% else %}
+                            <span class="optional-label">(Optional)</span>
+                        {% endif %}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="field-error">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="field-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <p><span class="required-star">*</span> Required fields</p>
+
+            <button type="submit">Save Internship</button>
+            <a href="{% url 'internships' %}">Cancel</a>
+
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Internship Management System</p>
+</footer>
+
+</body>
+</html>

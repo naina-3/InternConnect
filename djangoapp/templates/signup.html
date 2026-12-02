@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Signup - InternConnect</title>
+
+    <style>
+        :root {
+            --charcoal: #3D3D3D;
+            --dark: #292929;
+            --mustard: #D6B45A;
+            --gold: #B8953F;
+            --soft-gold: #E9D99D;
+            --ivory: #F7F4EA;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--ivory);
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 390px;
+            max-width: 95%;
+            margin: 30px auto;
+            padding: 25px;
+            background: var(--white);
+            border-radius: 10px;
+            border-top: 6px solid var(--mustard);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        h2 {
+            color: var(--charcoal);
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            color: var(--charcoal);
+            font-size: 14px;
+            font-weight: bold;
+            margin: 0 0 6px 5px;
+        }
+
+        .required-star {
+            color: #E00000;
+            font-weight: bold;
+            margin-left: 3px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 4px var(--soft-gold);
+        }
+
+        button {
+            padding: 11px 28px;
+            margin-top: 10px;
+            background: var(--mustard);
+            color: var(--dark);
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        a {
+            color: var(--gold);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--dark);
+            text-decoration: underline;
+        }
+
+        .message {
+            color: #80651F;
+            background: #F7F0D9;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .required-note {
+            text-align: left;
+            font-size: 12px;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        .field-error {
+            color: #D00000;
+            font-size: 12px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Create Student Account</h2>
+
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>
+                Username <span class="required-star">*</span>
+            </label>
+            <input type="text" name="username"
+                   placeholder="Enter Username" required>
+        </div>
+
+        <div class="form-group">
+            <label>
+                Full Name <span class="required-star">*</span>
+            </label>
+            <input type="text" name="name"
+                   placeholder="Enter Full Name" required>
+        </div>
+
+        <div class="form-group">
+            <label>
+                Email <span class="required-star">*</span>
+            </label>
+            <input type="email" name="email"
+                   placeholder="Enter Email" required>
+        </div>
+
+        <div class="form-group">
+            <label>
+                Phone Number <span class="required-star">*</span>
+            </label>
+            <input type="tel" name="phone"
+                   placeholder="Enter Phone Number"
+                   maxlength="15" required>
+        </div>
+
+        <div class="form-group">
+            <label>
+                College Name <span class="required-star">*</span>
+            </label>
+            <input type="text" name="college"
+                   placeholder="Enter College Name" required>
+        </div>
+
+        <div class="form-group">
+            <label>
+                Course <span class="required-star">*</span>
+            </label>
+            <input type="text" name="course"
+                   placeholder="Enter Course (e.g. MCA)" required>
+        </div>
+
+        <div class="form-group">
+            <label>
+                Password <span class="required-star">*</span>
+            </label>
+            <input type="password" name="password"
+                   placeholder="Enter Password" required>
+        </div>
+
+        <div class="form-group">
+            <label>
+                Confirm Password <span class="required-star">*</span>
+            </label>
+            <input type="password" name="confirm_password"
+                   placeholder="Confirm Password" required>
+        </div>
+
+        <p class="required-note">
+            <span class="required-star">*</span> All fields are required.
+        </p>
+
+        <button type="submit">Sign Up</button>
+
+    </form>
+
+    <p>Already have an account?
+        <a href="{% url 'login' %}">Login</a>
+    </p>
+
+</div>
+
+</body>
+</html>

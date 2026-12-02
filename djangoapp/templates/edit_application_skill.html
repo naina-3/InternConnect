@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Application Skill - InternConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F7F4EA;
+            color: #3D3D3D;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #292929;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #B8953F;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button, .back-link {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #3D3D3D;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 25px;
+        }
+
+        button:hover, .back-link:hover {
+            background: #B8953F;
+        }
+
+        .back-link {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Application Skill</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="application">Select Application</label>
+
+        <select name="application" id="application" required>
+            {% for application in applications %}
+                <option value="{{ application.id }}"
+                    {% if application.id == item.application.id %}
+                        selected
+                    {% endif %}>
+                    {{ application.name }} - {{ application.internship }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="skill">Select Skill</label>
+
+        <select name="skill" id="skill" required>
+            {% for skill in skills %}
+                <option value="{{ skill.id }}"
+                    {% if skill.id == item.skill.id %}
+                        selected
+                    {% endif %}>
+                    {{ skill.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Update Skill</button>
+
+        <a href="{% url 'internships' %}" class="back-link">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

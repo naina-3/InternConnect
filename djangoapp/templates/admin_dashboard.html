@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternConnect - Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #3D3D3D;
+            --dark: #292929;
+            --mustard: #D6B45A;
+            --gold: #B8953F;
+            --soft-gold: #E9D99D;
+            --ivory: #F7F4EA;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--ivory);
+            color: var(--charcoal);
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        h1, h2, h3 {
+            color: var(--charcoal);
+        }
+
+        h1 {
+            background: var(--charcoal);
+            color: var(--mustard);
+            padding: 20px;
+            border-radius: 7px;
+            border-bottom: 5px solid var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            color: var(--gold);
+            font-size: 15px;
+            font-weight: bold;
+            margin: 0 0 20px 5px;
+        }
+
+        h2 {
+            background: var(--mustard);
+            color: var(--dark);
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: var(--dark);
+            margin-top: 0;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 30px;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--white);
+        }
+
+        th, td {
+            border: 1px solid #D8CEB8;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: var(--mustard);
+            color: #000000;
+            font-weight: bold;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #F3EBD7;
+        }
+
+        table tr:nth-child(odd) {
+            background-color: #FFFEFA;
+        }
+
+        table tr:hover {
+            background-color: var(--soft-gold);
+        }
+
+        button, a {
+            background: var(--mustard);
+            color: var(--dark);
+            padding: 10px 15px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        a:hover, button:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .actions {
+            background: #F3EBD7;
+            padding: 15px;
+            border-radius: 7px;
+            margin: 20px 0;
+        }
+
+        .actions a {
+            display: inline-block;
+            margin: 5px;
+        }
+
+        form {
+            margin-top: 15px;
+        }
+
+        form button {
+            background-color: var(--charcoal);
+            color: var(--white);
+        }
+
+        form button:hover {
+            background-color: var(--dark);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            table {
+                min-width: 650px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>InternConnect</h1>
+
+    <p class="tagline">Connecting Students with Opportunities</p>
+
+    <h2>Welcome {{ request.user.username }}!</h2>
+
+    <h2>Administrator Dashboard</h2>
+
+    <!-- ADMIN ACTIONS -->
+    <div class="actions">
+
+        <a href="{% url 'add_skill' %}">Add Skill</a>
+
+        <a href="{% url 'add_application_skill' %}">
+            Link Skill to Application
+        </a>
+
+    </div>
+
+    <!-- REGISTERED STUDENTS -->
+    <h2>Registered Students</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Date Joined</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in users %}
+                <tr>
+                    <td>{{ student.username }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.date_joined|date:"d-m-Y" }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="3">No registered students found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- INTERNSHIP APPLICATIONS -->
+    <h2>All Internship Applications</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Account</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>College</th>
+                    <th>Course</th>
+                    <th>Internship</th>
+                    <th>Mode</th>
+                    <th>Skills</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for application in applications %}
+                <tr>
+
+                    <td>
+                        {% if application.user %}
+                            {{ application.user.username }}
+                        {% else %}
+                            Previous Application
+                        {% endif %}
+                    </td>
+
+                    <td>{{ application.name }}</td>
+                    <td>{{ application.email }}</td>
+                    <td>{{ application.phone }}</td>
+                    <td>{{ application.college }}</td>
+                    <td>{{ application.course }}</td>
+                    <td>{{ application.internship }}</td>
+                    <td>{{ application.mode }}</td>
+                    <td>{{ application.skills }}</td>
+
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="9">No applications submitted yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="{% url 'internships' %}">View Internships</a>
+
+    <br><br>
+
+    <!-- LOGOUT -->
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</div>
+
+</body>
+</html>

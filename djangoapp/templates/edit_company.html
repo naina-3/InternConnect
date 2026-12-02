@@ -1,0 +1,89 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Company</title>
+
+    <link rel="stylesheet" href="{% static 'style lab2.css' %}">
+
+    <style>
+        .edit-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(35, 70, 107, 0.12);
+        }
+
+        .edit-container h2 {
+            color: #23466b;
+            text-align: center;
+        }
+
+        .edit-container label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .edit-container input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #cbd2df;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .edit-container button,
+        .edit-container a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 18px;
+            background: #299d9a;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .edit-container button:hover,
+        .edit-container a:hover {
+            background: #207d7b;
+        }
+
+        .errorlist {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="edit-container">
+
+    <h2>Edit Company Details</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Update Company</button>
+
+        <a href="{% url 'internships' %}">Cancel</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

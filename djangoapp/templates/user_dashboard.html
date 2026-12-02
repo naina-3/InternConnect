@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternConnect - User Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #3D3D3D;
+            --dark: #292929;
+            --mustard: #D6B45A;
+            --gold: #B8953F;
+            --soft-gold: #E9D99D;
+            --ivory: #F7F4EA;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--ivory);
+            color: var(--charcoal);
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            background: var(--charcoal);
+            color: var(--mustard);
+            padding: 20px;
+            border-radius: 7px;
+            border-bottom: 5px solid var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            color: var(--gold);
+            font-size: 15px;
+            font-weight: bold;
+            margin: 0 0 20px 5px;
+        }
+
+        h2 {
+            background: var(--mustard);
+            color: var(--dark);
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: var(--dark);
+            margin-top: 0;
+        }
+
+        .details {
+            background: var(--ivory);
+            border-left: 5px solid var(--mustard);
+            padding: 18px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .details p {
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        /* PROFILE IMAGE */
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .profile-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--mustard);
+            background: var(--white);
+        }
+
+        .profile-placeholder {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid var(--mustard);
+            background: var(--soft-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .profile-form {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .profile-form input {
+            display: block;
+            margin: 12px 0;
+            max-width: 100%;
+        }
+
+        .profile-form label {
+            font-weight: bold;
+        }
+
+        .profile-help {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* APPLICATION TABLE */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+        }
+
+        th, td {
+            border: 1px solid #D8CEB8;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--mustard);
+            color: #000000;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #F3EBD7;
+        }
+
+        tr:nth-child(odd) {
+            background: #FFFEFA;
+        }
+
+        tr:hover {
+            background: var(--soft-gold);
+        }
+
+        .empty-message {
+            background: var(--ivory);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--gold);
+        }
+
+        /* ACTION BUTTONS */
+
+        .actions {
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+
+        a, button {
+            background: var(--mustard);
+            color: var(--dark);
+            padding: 11px 17px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 5px;
+        }
+
+        a:hover, button:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        form button {
+            background: var(--charcoal);
+            color: var(--white);
+        }
+
+        form button:hover {
+            background: var(--dark);
+        }
+
+        .message {
+            padding: 12px;
+            background: var(--ivory);
+            border-left: 4px solid var(--gold);
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        /* CONTACT FOOTER */
+
+        .contact-footer {
+            background: var(--charcoal);
+            color: var(--white);
+            text-align: center;
+            padding: 22px 15px;
+            margin-top: 35px;
+            border-top: 5px solid var(--gold);
+            border-radius: 7px;
+        }
+
+        .contact-footer p {
+            margin: 7px 0;
+            line-height: 1.6;
+        }
+
+        .contact-footer a {
+            background: transparent;
+            color: var(--mustard);
+            padding: 5px;
+            margin: 0;
+            text-decoration: underline;
+        }
+
+        .contact-footer a:hover {
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            table {
+                min-width: 700px;
+            }
+
+            .actions a {
+                margin-bottom: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>InternConnect</h1>
+
+    <p class="tagline">Connecting Students with Opportunities</p>
+
+    <h2>Welcome, {{ user.username }}!</h2>
+
+    <h2>Student Dashboard</h2>
+
+    <!-- ACCOUNT DETAILS -->
+
+    <div class="details">
+
+        <h3>My Account Details</h3>
+
+        <p>
+            <strong>Username:</strong>
+            {{ user.username }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ user.email }}
+        </p>
+
+    </div>
+
+    <!-- PROFILE IMAGE -->
+
+    <div class="details">
+
+        <h3>My Profile Picture</h3>
+
+        <div class="profile-section">
+
+            {% if student_profile.profile_image %}
+
+                <img
+                    src="{{ student_profile.profile_image.url }}"
+                    alt="Profile Picture"
+                    class="profile-image"
+                >
+
+            {% else %}
+
+                <div class="profile-placeholder">
+                    {{ user.username|first|upper }}
+                </div>
+
+            {% endif %}
+
+            <div class="profile-form">
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    <label for="{{ profile_form.profile_image.id_for_label }}">
+                        Upload or Change Profile Picture
+                    </label>
+
+                    {{ profile_form.profile_image }}
+
+                    {% if student_profile.profile_image %}
+                        <p class="profile-help">
+                            Select the Clear checkbox to remove your current picture.
+                        </p>
+                    {% else %}
+                        <p class="profile-help">
+                            Choose an image from your device.
+                        </p>
+                    {% endif %}
+
+                    {% for error in profile_form.profile_image.errors %}
+                        <p class="message">{{ error }}</p>
+                    {% endfor %}
+
+                    <button type="submit">
+                        Save Profile Picture
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DISPLAY MESSAGES -->
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <!-- INTERNSHIP APPLICATIONS -->
+
+    <h2>My Internship Applications</h2>
+
+    {% if applications %}
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>College</th>
+                <th>Course</th>
+                <th>Internship</th>
+                <th>Mode</th>
+                <th>Skills</th>
+            </tr>
+
+            {% for application in applications %}
+
+            <tr>
+                <td>{{ application.name }}</td>
+                <td>{{ application.email }}</td>
+                <td>{{ application.phone }}</td>
+                <td>{{ application.college }}</td>
+                <td>{{ application.course }}</td>
+                <td>{{ application.internship }}</td>
+                <td>{{ application.mode }}</td>
+                <td>{{ application.skills }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p class="empty-message">
+            You have not submitted any internship applications yet.
+        </p>
+
+    {% endif %}
+
+    <!-- DASHBOARD ACTIONS -->
+
+    <div class="actions">
+
+        <a href="{% url 'internships' %}">View Internships</a>
+
+        <a href="{% url 'apply' %}">Apply Now</a>
+
+    </div>
+
+    <!-- LOGOUT -->
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+    <!-- CONTACT ADMIN -->
+
+    <footer class="contact-footer">
+
+        <p><strong>For any queries, please contact the Admin.</strong></p>
+
+        <p>
+            Email:
+            <a href="mailto:admin@internconnect.com">
+                admin@internconnect.com
+            </a>
+        </p>
+
+        <p>&copy; 2026 InternConnect - Internship Management System</p>
+
+    </footer>
+
+</div>
+
+</body>
+</html>

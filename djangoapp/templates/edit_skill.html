@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Skill | InternConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #F7F4EA;
+            color: #3D3D3D;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border: 1px solid #D8D1C2;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+        }
+
+        label {
+            display: block;
+            margin: 25px 0 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #C9C1B2;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #3D3D3D;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #B8953F;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #3D3D3D;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Skill</h1>
+    <p>Update the skill details</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="name">Skill Name</label>
+
+        <input
+            type="text"
+            id="name"
+            name="name"
+            value="{{ skill.name }}"
+            required
+        >
+
+        <button type="submit">Update Skill</button>
+    </form>
+
+    <a href="{% url 'internships' %}">Cancel and Go Back</a>
+
+</div>
+
+</body>
+</html>

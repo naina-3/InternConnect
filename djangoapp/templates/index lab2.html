@@ -1,0 +1,794 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternConnect - Internship Management System</title>
+
+    <link rel="stylesheet" href="{% static 'style lab2.css' %}">
+
+    <style>
+        :root {
+            --charcoal: #3D3D3D;
+            --dark: #292929;
+            --mustard: #D6B45A;
+            --gold: #B8953F;
+            --soft-gold: #E9D99D;
+            --ivory: #F7F4EA;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--ivory);
+            color: var(--charcoal);
+        }
+
+        /* Navigation */
+
+        header {
+            background: var(--charcoal);
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: var(--mustard);
+            font-size: 27px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .tagline {
+            font-size: 12px;
+            margin-top: 5px;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            color: white;
+            background-color: var(--dark);
+            padding: 10px 17px;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--charcoal);
+            color: var(--mustard);
+            border-color: var(--mustard);
+        }
+
+        /* Logout form alignment */
+
+        nav form {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center;
+            margin: 0 !important;
+            padding: 0 !important;
+            height: 40px;
+            line-height: normal;
+        }
+
+        .nav-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            background-color: var(--dark);
+            color: white;
+            padding: 10px 19px;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 18px;
+            cursor: pointer;
+            margin: 0;
+            transition: 0.3s;
+        }
+
+        .nav-button:hover {
+            background-color: var(--charcoal);
+            color: var(--mustard);
+            border-color: var(--mustard);
+        }
+
+        /* Hero section */
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+            padding: 65px 7%;
+            background: linear-gradient(120deg, #F7F4EA, #E9D99D);
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: var(--soft-gold);
+            color: var(--dark);
+            padding: 9px 17px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            line-height: 1.2;
+            color: var(--dark);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero h2 {
+            font-size: 21px;
+            color: var(--charcoal);
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 24px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-button {
+            background: var(--mustard);
+            color: var(--dark);
+        }
+
+        .primary-button:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .secondary-button {
+            border: 2px solid var(--charcoal);
+            color: var(--charcoal);
+        }
+
+        .secondary-button:hover {
+            background: var(--charcoal);
+            color: white;
+        }
+
+        .hero-image {
+            flex: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+        }
+
+        /* Features section - large outer background */
+
+        main > section.section:not(.how-section) {
+            background-color: var(--dark) !important;
+            padding: 60px 7%;
+            text-align: center;
+        }
+
+        .section-heading {
+            font-size: 30px;
+            color: var(--charcoal);
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* Features heading */
+
+        main > section.section:not(.how-section) .section-heading {
+            color: var(--mustard);
+        }
+
+        main > section.section:not(.how-section) .section-description {
+            color: var(--ivory);
+        }
+
+        /* Grid containing the six cards */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            background-color: var(--dark) !important;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        /* Individual small white cards */
+
+        .feature-card {
+            background: var(--white) !important;
+            padding: 30px 22px;
+            border-radius: 10px;
+            border-bottom: 4px solid var(--mustard);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.13);
+        }
+
+        .feature-icon {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: var(--charcoal);
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* How it works */
+
+        .how-section {
+            background: white !important;
+            padding: 60px 7%;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            padding: 25px;
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: var(--soft-gold);
+            color: var(--dark);
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* Information banner */
+
+        .information {
+            margin: 50px 7%;
+            padding: 35px;
+            background: var(--charcoal);
+            color: white;
+            border-left: 7px solid var(--mustard);
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .information h2 {
+            color: var(--mustard);
+            margin-bottom: 12px;
+            font-size: 24px;
+        }
+
+        .information p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .information .button {
+            background: var(--mustard);
+            color: var(--dark);
+            white-space: nowrap;
+        }
+
+        .information .button:hover {
+            background: white;
+        }
+
+        /* Footer */
+
+        footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 35px 7% 20px;
+            text-align: center;
+        }
+
+        footer h2 {
+            color: var(--mustard);
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: var(--mustard);
+        }
+
+        .copyright {
+            border-top: 1px solid #666;
+            padding-top: 18px;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 850px) {
+
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .information {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .features,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 45px 6%;
+            }
+
+            .hero-image img {
+                height: 230px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .section-heading {
+                font-size: 25px;
+            }
+
+            .features {
+                padding: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+
+        <div>
+            <a href="{% url 'home' %}" class="logo">
+                InternConnect
+            </a>
+
+            <p class="tagline">
+                Connecting Students with Internship Opportunities
+            </p>
+        </div>
+
+        <nav>
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'internships' %}">Internships</a>
+            <a href="{% url 'apply' %}">Apply Now</a>
+
+            {% if user.is_authenticated %}
+
+                {% if user.is_superuser %}
+                    <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+                {% else %}
+                    <a href="{% url 'user_dashboard' %}">My Dashboard</a>
+                {% endif %}
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-button">Logout</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'signup' %}">Signup</a>
+                <a href="{% url 'login' %}">Login</a>
+
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Hero section -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    YOUR CAREER JOURNEY STARTS HERE
+                </div>
+
+                <h1>
+                    Welcome to <span>InternConnect</span>
+                </h1>
+
+                <h2>
+                    Discover Opportunities. Build Your Future.
+                </h2>
+
+                <p>
+                    Our Internship Management System helps students
+                    discover internship opportunities and apply for
+                    suitable positions easily.
+
+                    Explore different internship domains and take
+                    the first step towards your professional career.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="{% url 'internships' %}" class="button primary-button">
+                        View Internships →
+                    </a>
+
+                    {% if user.is_authenticated %}
+
+                        {% if user.is_superuser %}
+                            <a href="{% url 'admin_dashboard' %}" class="button secondary-button">
+                                My Dashboard
+                            </a>
+                        {% else %}
+                            <a href="{% url 'user_dashboard' %}" class="button secondary-button">
+                                My Dashboard
+                            </a>
+                        {% endif %}
+
+                    {% else %}
+
+                        <a href="{% url 'signup' %}" class="button secondary-button">
+                            Get Started
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img src="{% static 'internship image.jpg' %}"
+                     alt="Students participating in an internship">
+
+            </div>
+
+        </section>
+
+        <!-- Features -->
+
+        <section class="section">
+
+            <h2 class="section-heading">
+                Features of InternConnect
+            </h2>
+
+            <p class="section-description">
+                Everything you need to discover and apply for internship opportunities.
+            </p>
+
+            <div class="features">
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Available Internships</h3>
+                    <p>
+                        Browse different internship opportunities
+                        across various technical domains.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>Explore Domains</h3>
+                    <p>
+                        Discover opportunities in different
+                        technical fields and specializations.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Internship Details</h3>
+                    <p>
+                        Check internship duration, mode,
+                        stipend and other important information.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Online Application</h3>
+                    <p>
+                        Apply for your preferred internship
+                        through our online application form.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">👤</div>
+                    <h3>Personal Dashboard</h3>
+                    <p>
+                        Access your dashboard and manage
+                        your internship applications.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Easy to Use</h3>
+                    <p>
+                        Enjoy a simple and user-friendly
+                        platform designed for students.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- How it works -->
+
+        <section class="section how-section">
+
+            <h2 class="section-heading">
+                How It Works
+            </h2>
+
+            <p class="section-description">
+                Get started with InternConnect in three simple steps.
+            </p>
+
+            <div class="steps">
+
+                <div class="step">
+
+                    <div class="step-number">01</div>
+
+                    <h3>Create Your Account</h3>
+
+                    <p>
+                        Sign up and create your student account
+                        to access internship opportunities.
+                    </p>
+
+                </div>
+
+                <div class="step">
+
+                    <div class="step-number">02</div>
+
+                    <h3>Explore Opportunities</h3>
+
+                    <p>
+                        Browse available internships and
+                        choose the opportunity that suits you.
+                    </p>
+
+                </div>
+
+                <div class="step">
+
+                    <div class="step-number">03</div>
+
+                    <h3>Apply for Internships</h3>
+
+                    <p>
+                        Submit your application and manage
+                        your applications through your dashboard.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Information -->
+
+        <section class="information">
+
+            <div>
+
+                <h2>Why Are Internships Important?</h2>
+
+                <p>
+                    Internships provide students with practical experience,
+                    technical knowledge and an opportunity to understand
+                    the professional working environment.
+
+                    Start exploring your opportunities today!
+                </p>
+
+            </div>
+
+            <a href="{% url 'internships' %}" class="button">
+                Explore Now →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h2>InternConnect</h2>
+
+        <p>
+            Connecting Students with Internship Opportunities.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'internships' %}">Internships</a>
+            <a href="{% url 'apply' %}">Apply Now</a>
+
+            {% if user.is_authenticated %}
+
+                {% if user.is_superuser %}
+                    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+                {% else %}
+                    <a href="{% url 'user_dashboard' %}">Dashboard</a>
+                {% endif %}
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}">Signup</a>
+
+            {% endif %}
+
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 InternConnect. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script src="{% static 'lab2.js' %}"></script>
+
+</body>
+</html>
+ 
